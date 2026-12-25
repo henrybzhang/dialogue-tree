@@ -22,4 +22,5 @@ pnpm dev     # http://localhost:3000
 pnpm test    # prettier, eslint, stylelint, tsc
 ```
 
-Projects are saved in the browser's localStorage. Pushing to the `deploy` branch publishes to GitHub Pages.
+Projects are saved in the browser's localStorage. Pushing to the `deploy` branch publishes to
+[GitHub Pages](https://henrybzhang.github.io/dialogue-tree/).
