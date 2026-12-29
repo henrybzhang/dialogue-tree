@@ -9,12 +9,7 @@ export enum NodeType {
 }
 
 export type IfOperator =
-  | 'equals'
-  | 'notEquals'
-  | 'greaterThan'
-  | 'lessThan'
-  | 'greaterThanOrEqual'
-  | 'lessThanOrEqual';
+  'equals' | 'notEquals' | 'greaterThan' | 'lessThan' | 'greaterThanOrEqual' | 'lessThanOrEqual';
 
 export type VariableTypeOption = 'text' | 'number' | 'boolean';
 export type VariableValue = string | number | boolean;
