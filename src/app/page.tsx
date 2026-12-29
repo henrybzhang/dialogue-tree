@@ -2,7 +2,7 @@
 
 import { AppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ReactFlowProvider } from '@xyflow/react';
 import Diagram from '@/src/components/Diagram';
 import Header, { View } from '@/src/components/Header';

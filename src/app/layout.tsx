@@ -1,6 +1,6 @@
 import '@mantine/core/styles.css';
 import '../styles/globals.css';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from '@mantine/core';
 
 export const metadata = {

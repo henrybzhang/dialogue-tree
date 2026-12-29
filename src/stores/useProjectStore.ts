@@ -1,13 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import {
-  applyEdgeChanges,
-  applyNodeChanges,
-  Edge,
-  EdgeChange,
-  NodeChange,
-  XYPosition,
-} from '@xyflow/react';
+import { Edge, EdgeChangeset, NodeChangeset, XYPosition } from '@xyflow/react';
 import {
   Character,
   CustomNode,
@@ -85,8 +78,8 @@ interface ProjectState {
   updateNode: (nodeId: string, data: NodeData[NodeType]) => void;
   removeBranch: (nodeId: string, branchId: string) => void;
   addEdge: (edge: Omit<Edge, 'id'>) => void;
-  onNodesChange: (changes: NodeChange<CustomNode>[]) => void;
-  onEdgesChange: (changes: EdgeChange[]) => void;
+  onNodesChange: (changes: NodeChangeset<CustomNode>) => void;
+  onEdgesChange: (changes: EdgeChangeset<Edge>) => void;
 }
 
 const firstScene = newScene('Default Scene');
@@ -201,13 +194,13 @@ export const useProjectStore = create<ProjectState>()(
         onNodesChange: (changes) =>
           updateCurrentScene((scene) => ({
             nodes: Object.fromEntries(
-              applyNodeChanges(changes, Object.values(scene.nodes)).map((n) => [n.id, n]),
+              changes.applyTo(Object.values(scene.nodes)).map((n) => [n.id, n]),
             ),
           })),
         onEdgesChange: (changes) =>
           updateCurrentScene((scene) => ({
             edges: Object.fromEntries(
-              applyEdgeChanges(changes, Object.values(scene.edges)).map((e) => [e.id, e]),
+              changes.applyTo(Object.values(scene.edges)).map((e) => [e.id, e]),
             ),
           })),
       };
