@@ -1,6 +1,6 @@
 import { Alert } from '@mantine/core';
-import { ControlButton, Controls, NodeTypes, ReactFlow, useReactFlow } from '@xyflow/react';
 import { IconSitemap } from '@tabler/icons-react';
+import { ControlButton, Controls, type NodeTypes, ReactFlow, useReactFlow } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { useCurrentScene, useProjectStore } from '@/src/stores/useProjectStore';
 import { layoutCurrentScene } from '@/src/story';

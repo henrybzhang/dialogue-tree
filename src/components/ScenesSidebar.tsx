@@ -1,4 +1,4 @@
-import { Box, Text, Stack, Button, Burger, Group } from '@mantine/core';
+import { Box, Burger, Button, Group, Stack, Text } from '@mantine/core';
 import { IconPlus } from '@tabler/icons-react';
 import { useProjectStore } from '@/src/stores/useProjectStore';
 

@@ -1,8 +1,8 @@
-import React, { ReactNode, useState } from 'react';
 import { ActionIcon, Box, Divider, Group, Stack, Text } from '@mantine/core';
 import { IconChevronDown, IconChevronRight } from '@tabler/icons-react';
+import React, { type ReactNode, useState } from 'react';
 import { useCurrentScene } from '@/src/stores/useProjectStore';
-import { branchIds, CustomNode } from '@/src/types';
+import { branchIds, type CustomNode } from '@/src/types';
 import { BranchFields, NodeFields, NodeHeader } from './NodeFields';
 
 const INDENT = 40;
@@ -95,18 +95,21 @@ const TextEditor = () => {
 
   // Roots first, then anything only reachable through a cycle.
   const roots = nodes.filter((node) => !edges.some((edge) => edge.target === node.id));
-  const trees: ReactNode[] = roots.map((node) => renderTree(node, 0));
+  const trees: { id: string; node: ReactNode }[] = roots.map((node) => ({
+    id: node.id,
+    node: renderTree(node, 0),
+  }));
   for (const node of nodes) {
-    if (!shown.has(node.id)) trees.push(renderTree(node, 0));
+    if (!shown.has(node.id)) trees.push({ id: node.id, node: renderTree(node, 0) });
   }
 
   return (
     <Box p="2rem" style={{ flex: 1, overflow: 'auto' }}>
       <Stack gap="md">
         {trees.map((tree, index) => (
-          <React.Fragment key={index}>
+          <React.Fragment key={tree.id}>
             {index > 0 && <Divider my="md" />}
-            {tree}
+            {tree.node}
           </React.Fragment>
         ))}
       </Stack>

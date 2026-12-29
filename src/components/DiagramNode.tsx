@@ -1,6 +1,6 @@
 import { ActionIcon, Button, Card, Group, Stack } from '@mantine/core';
-import { Handle, NodeProps, Position } from '@xyflow/react';
 import { IconX } from '@tabler/icons-react';
+import { Handle, type NodeProps, Position } from '@xyflow/react';
 import { useCurrentScene, useProjectStore } from '@/src/stores/useProjectStore';
 import { branchIds, defaultValue, NodeType } from '@/src/types';
 import { BranchFields, NodeFields, NodeHeader } from './NodeFields';

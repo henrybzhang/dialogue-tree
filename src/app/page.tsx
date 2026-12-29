@@ -2,10 +2,10 @@
 
 import { AppShell } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { useEffect, useState } from 'react';
 import { ReactFlowProvider } from '@xyflow/react';
+import { useEffect, useState } from 'react';
 import Diagram from '@/src/components/Diagram';
-import Header, { View } from '@/src/components/Header';
+import Header, { type View } from '@/src/components/Header';
 import NodePanel from '@/src/components/NodePanel';
 import Player from '@/src/components/Player';
 import RightSidebar from '@/src/components/RightSidebar';

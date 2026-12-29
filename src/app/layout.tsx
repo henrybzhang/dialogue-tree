@@ -1,7 +1,7 @@
 import '@mantine/core/styles.css';
 import '../styles/globals.css';
-import { ReactNode } from 'react';
 import { ColorSchemeScript, MantineProvider, mantineHtmlProps } from '@mantine/core';
+import type { ReactNode } from 'react';
 
 export const metadata = {
   title: 'Dialogue Tree',

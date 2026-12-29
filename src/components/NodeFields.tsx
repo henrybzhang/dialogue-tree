@@ -1,7 +1,7 @@
 import { Group, Select, Text, Textarea, TextInput } from '@mantine/core';
 import { useCurrentScene, useProjectStore } from '@/src/stores/useProjectStore';
 import {
-  CustomNode,
+  type CustomNode,
   defaultValue,
   IF_OPERATORS,
   NODE_COLORS,

@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
 import { Box, Button, Paper, Stack, Text } from '@mantine/core';
+import { useEffect, useRef, useState } from 'react';
 import { useProjectStore } from '@/src/stores/useProjectStore';
-import { CustomNode, IfOperator, NodeType, Scene, Variable, VariableValue } from '@/src/types';
+import {
+  type CustomNode,
+  type IfOperator,
+  NodeType,
+  type Scene,
+  type Variable,
+  type VariableValue,
+} from '@/src/types';
 
-type Line = { speaker?: string; text: string; picked?: boolean };
+type Line = { id: number; speaker?: string; text: string; picked?: boolean };
 type PlayState = { sceneId: string; node: CustomNode | null; lines: Line[]; note?: string };
 
 const startNode = (scene?: Scene) => {
@@ -74,7 +81,10 @@ const Player = () => {
     const { characterId, dialogue } = next.node.data;
     return {
       ...next,
-      lines: [...lines, { speaker: characters[characterId]?.name, text: dialogue }],
+      lines: [
+        ...lines,
+        { id: lines.length, speaker: characters[characterId]?.name, text: dialogue },
+      ],
     };
   };
   const restart = () => enter(currentSceneId, startNode(scenes[currentSceneId]), []);
@@ -82,6 +92,7 @@ const Player = () => {
   const { node, lines } = play;
   const scene = scenes[play.sceneId];
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll whenever play state advances
   useEffect(() => {
     bottom.current?.scrollIntoView({ behavior: 'smooth' });
   }, [play]);
@@ -89,13 +100,13 @@ const Player = () => {
   return (
     <Box p="2rem" style={{ flex: 1, overflow: 'auto' }}>
       <Stack maw={700} mx="auto" gap="sm">
-        {lines.map((line, i) =>
+        {lines.map((line) =>
           line.picked ? (
-            <Text key={i} ta="right" c="blue" fs="italic">
+            <Text key={line.id} ta="right" c="blue" fs="italic">
               {line.text}
             </Text>
           ) : (
-            <Paper key={i} withBorder p="sm" radius="md">
+            <Paper key={line.id} withBorder p="sm" radius="md">
               {line.speaker && (
                 <Text fw={700} size="sm">
                   {line.speaker}
@@ -123,7 +134,7 @@ const Player = () => {
                 setPlay(
                   enter(play.sceneId, nextNode(scene, node.id, handle), [
                     ...lines,
-                    { text, picked: true },
+                    { id: lines.length, text, picked: true },
                   ]),
                 )
               }

@@ -19,7 +19,7 @@ diagram controls re-runs the layout). Export saves the project as the same JSON 
 ```sh
 pnpm install
 pnpm dev     # http://localhost:3000
-pnpm test    # prettier, eslint, stylelint, tsc
+pnpm test    # biome check, tsc
 ```
 
 Projects are saved in the browser's localStorage. Pushing to the `deploy` branch publishes to

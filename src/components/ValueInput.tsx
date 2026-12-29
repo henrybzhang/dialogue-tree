@@ -1,5 +1,5 @@
 import { NumberInput, Select, TextInput } from '@mantine/core';
-import { VariableTypeOption, VariableValue } from '@/src/types';
+import type { VariableTypeOption, VariableValue } from '@/src/types';
 
 interface ValueInputProps {
   type?: VariableTypeOption;

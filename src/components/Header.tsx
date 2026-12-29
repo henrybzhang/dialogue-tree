@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   Alert,
   Button,
@@ -12,6 +11,7 @@ import {
   Textarea,
 } from '@mantine/core';
 import { IconDownload, IconUpload } from '@tabler/icons-react';
+import { useState } from 'react';
 import { exportStory, importStory, STORY_FORMAT_PROMPT } from '@/src/story';
 
 export type View = 'diagram' | 'text' | 'play';

@@ -1,14 +1,14 @@
+import type { Edge, EdgeChangeset, NodeChangeset, XYPosition } from '@xyflow/react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { Edge, EdgeChangeset, NodeChangeset, XYPosition } from '@xyflow/react';
 import {
-  Character,
-  CustomNode,
-  NodeData,
+  type Character,
+  type CustomNode,
+  type NodeData,
   NodeType,
-  ProjectFile,
-  Scene,
-  Variable,
+  type ProjectFile,
+  type Scene,
+  type Variable,
 } from '@/src/types';
 
 export const newId = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;

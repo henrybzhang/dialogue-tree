@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   ActionIcon,
   Box,
@@ -13,8 +12,9 @@ import {
   TextInput,
 } from '@mantine/core';
 import { IconEdit, IconPlus, IconTrash } from '@tabler/icons-react';
+import { useState } from 'react';
 import { useProjectStore } from '@/src/stores/useProjectStore';
-import { defaultValue, NodeType, VariableTypeOption, VariableValue } from '@/src/types';
+import { defaultValue, NodeType, type VariableTypeOption, type VariableValue } from '@/src/types';
 import ValueInput from './ValueInput';
 
 type Kind = 'character' | 'variable' | 'file';

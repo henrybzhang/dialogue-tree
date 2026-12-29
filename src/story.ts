@@ -1,16 +1,16 @@
 import dagre from '@dagrejs/dagre';
-import { Edge, XYPosition } from '@xyflow/react';
+import type { Edge, XYPosition } from '@xyflow/react';
 import { newId, useProjectStore } from '@/src/stores/useProjectStore';
 import {
   branchIds,
-  CustomNode,
+  type CustomNode,
   IF_OPERATORS,
-  IfOperator,
-  NodeData,
+  type IfOperator,
+  type NodeData,
   NodeType,
-  Scene,
-  VariableTypeOption,
-  VariableValue,
+  type Scene,
+  type VariableTypeOption,
+  type VariableValue,
 } from '@/src/types';
 
 /**
@@ -78,6 +78,10 @@ const sceneToStory = (scene: Scene): Story['scenes'][number] => {
         return { ...base, targetNodeId: n.data.targetNodeId };
       case NodeType.SwitchScene:
         return { ...base, nextSceneId: n.data.nextSceneId };
+      default: {
+        const _exhaustive: never = n;
+        throw new Error(`Unknown node type: ${String(_exhaustive)}`);
+      }
     }
   });
   return { id: scene.id, name: scene.name, nodes };
@@ -106,8 +110,11 @@ export const importStory = (story: Story) => {
   const ref = (kind: string, raw?: string) => {
     if (!raw) return '';
     const key = `${kind}:${raw}`;
-    if (!ids.has(key)) ids.set(key, newId(kind));
-    return ids.get(key)!;
+    const existing = ids.get(key);
+    if (existing !== undefined) return existing;
+    const created = newId(kind);
+    ids.set(key, created);
+    return created;
   };
 
   const characters = Object.fromEntries(
